@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nmap-terminal-gui"
+version = "0.2.0"
+description = "A curses-based terminal interface for nmap"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Andreas Huemmer", email = "andreas.huemmer@adminsend.de"}
+]
+maintainers = [
+    {name = "Andreas Huemmer", email = "andreas.huemmer@adminsend.de"}
+]
+keywords = ["nmap", "network", "security", "terminal", "gui", "curses", "zenmap"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Security",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "python-nmap>=0.7.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/andreas-huemmer/nmap-terminal-gui"
+Repository = "https://github.com/andreas-huemmer/nmap-terminal-gui"
+Issues = "https://github.com/andreas-huemmer/nmap-terminal-gui/issues"
+
+[project.scripts]
+nmap-gui = "nmap_gui:main"
+
+[tool.setuptools]
+py-modules = ["nmap_gui"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
